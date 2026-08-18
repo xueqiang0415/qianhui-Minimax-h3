@@ -31,6 +31,7 @@ MiniMax H3（Hailuo 3.0）多参考「文/图/音 → 视频+原生立体声」C
 ├── tools/build_workflows.py 工作流生成器（改模型路径/步数后重新生成）
 └── docs/
     ├── autodl_guide.md      AutoDL 从零部署指南
+    ├── autodl_image_guide.md AutoDL 镜像交付指南（保存/共享镜像，用户开机即用）
     ├── model_files.md       模型清单与下载地址
     └── changelog_63.md      相对原版 63 工作流的改动说明
 ```
@@ -56,6 +57,10 @@ bash scripts/start_comfyui.sh     # 启动服务（自定义服务端口 6006）
 启动后在 AutoDL 控制台把 **自定义服务端口设为 6006**，浏览器打开
 `https://<主机>.seetacloud.com:<端口>`，把 `workflows/autodl_ref2va_multiref_8step_standard.json`
 拖进画布，填好参考图和台词后即可生成。
+
+想交付给其他用户（对方开机即用、零安装）？按
+[docs/autodl_image_guide.md](docs/autodl_image_guide.md) 把配置好的实例
+保存为 AutoDL 镜像并共享即可。
 
 ## 完整依赖清单
 
