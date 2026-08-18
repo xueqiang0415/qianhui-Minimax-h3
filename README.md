@@ -90,9 +90,9 @@ ComfyUI/models/
 
 ## 许可与致谢
 
-- 仓库代码：MIT（见 [LICENSE](LICENSE)）
+- 本仓库代码：Boost Software License 1.0（见 [LICENSE](LICENSE)）
+- 上游封装代码 [MiniMaxH3ComfyUI/MiniMax-H3-ComfyUI](https://github.com/MiniMaxH3ComfyUI/MiniMax-H3-ComfyUI) 为 MIT License
 - 模型权重：MiniMax H3 Community License Agreement
-- 上游/参考：[MiniMaxH3ComfyUI/MiniMax-H3-ComfyUI](https://github.com/MiniMaxH3ComfyUI/MiniMax-H3-ComfyUI)（MIT）、
-  [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)、
-  [lightx2v/Minimax-h3-Turbo](https://huggingface.co/lightx2v/Minimax-h3-Turbo)、
-  机智罗（XB_ToolBox 与 63 工作流）、T8mars、kijai
+- 模型重打包：[Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3)、
+  [lightx2v/Minimax-h3-Turbo](https://huggingface.co/lightx2v/Minimax-h3-Turbo)
+- 工作流原始作者：机智罗（XB_ToolBox 与 63 工作流）；采样节点：T8mars、kijai
