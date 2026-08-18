@@ -16,12 +16,14 @@ MiniMax H3（Hailuo 3.0）多参考「文/图/音 → 视频+原生立体声」C
 ## 仓库结构
 
 ```
+├── setup.sh                         一键完整部署（ComfyUI + 节点 + 模型 + 启动）
 ├── workflows/
 │   ├── autodl_ref2va_multiref_8step_standard.json   标准版：核心节点 + VHS（推荐，AutoDL 装了节点就能跑）
 │   ├── autodl_ref2va_multiref_8step_expt8.json      加速版：SageAttention + EXPT8 多速率采样（8v8a / shift 12-3）
 │   ├── autodl_ref2va_multiref_8step_api.json        API 格式：POST /prompt 程序化提交（H3Studio 流水线同构）
 │   └── original/                                    原版 63 工作流（机智罗，含 XB 节点，仅作对照）
 ├── scripts/
+│   ├── install_comfyui.sh  安装/检测 ComfyUI + ffmpeg + PyTorch
 │   ├── download_models.sh   下载模型（hf-mirror 加速，AutoDL 目录布局）
 │   ├── setup_autodl.sh      一键装自定义节点 + 复制工作流
 │   ├── start_comfyui.sh     以 6006 端口启动（AutoDL 自定义服务）
@@ -40,14 +42,34 @@ MiniMax H3（Hailuo 3.0）多参考「文/图/音 → 视频+原生立体声」C
 ```bash
 git clone https://github.com/<你的账号>/MiniMax-H3-ComfyUI-AutoDL.git
 cd MiniMax-H3-ComfyUI-AutoDL
-bash scripts/setup_autodl.sh      # 装节点 + 放工作流
-bash scripts/download_models.sh   # 下模型（约 40 GB，走 hf-mirror）
-bash scripts/start_comfyui.sh     # 自定义服务端口 6006
+bash setup.sh --all               # 一条命令：装 ComfyUI + 节点 + 下模型 + 启动 6006
+```
+
+也可以分步执行：
+
+```bash
+bash setup.sh                     # 只装环境（ComfyUI + 节点 + 工作流）
+bash scripts/download_models.sh   # 单独下模型（约 40 GB，走 hf-mirror）
+bash scripts/start_comfyui.sh     # 启动服务（自定义服务端口 6006）
 ```
 
 启动后在 AutoDL 控制台把 **自定义服务端口设为 6006**，浏览器打开
 `https://<主机>.seetacloud.com:<端口>`，把 `workflows/autodl_ref2va_multiref_8step_standard.json`
 拖进画布，填好参考图和台词后即可生成。
+
+## 完整依赖清单
+
+| 组件 | 说明 | 安装方式 |
+|---|---|---|
+| ComfyUI（≥ 0.30） | 工作流运行本体，H3 节点已内置 | `install_comfyui.sh` 自动克隆安装 |
+| Python 3.10+ / PyTorch(CUDA) / ffmpeg | 基础运行环境 | 脚本自动检测/安装；AutoDL 镜像自带 |
+| 自定义节点 | VideoHelperSuite、KJNodes、T8 采样器 | `setup_autodl.sh` 自动克隆安装 |
+| MiniMax H3 模型（约 40 GB，5 个文件） | FL2VA UNet、Qwen3-VL CLIP、视频/音频 VAE、8 步 Turbo LoRA | `download_models.sh` 从 hf-mirror 下载 |
+| 工作流 JSON | 三个版本（标准/EXPT8/API） | 仓库内已带，`setup_autodl.sh` 自动复制 |
+
+> GitHub 有单文件与仓库体积限制，**模型权重不放进仓库**（也违反 MiniMax H3
+> 社区许可的分发约定）；仓库提供的是完整的一键下载脚本，来源与地址见
+> [docs/model_files.md](docs/model_files.md)。
 
 ## 模型目录约定（AutoDL）
 

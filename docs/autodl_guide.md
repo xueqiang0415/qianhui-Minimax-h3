@@ -17,17 +17,29 @@
 cd /root
 git clone https://github.com/<你的账号>/MiniMax-H3-ComfyUI-AutoDL.git
 cd MiniMax-H3-ComfyUI-AutoDL
-bash scripts/setup_autodl.sh      # 检查 ComfyUI 版本、安装自定义节点、复制工作流
-bash scripts/download_models.sh   # 下载模型（hf-mirror 加速）
+bash setup.sh --all               # 完整部署：ComfyUI + 节点 + 模型 + 启动
 ```
 
-`setup_autodl.sh` 会自动安装：
+`setup.sh` 依次执行：
+
+1. `install_comfyui.sh`：检测/克隆 ComfyUI（≥0.30）、安装 Python 依赖、补 ffmpeg 与 PyTorch（裸镜像才装）；
+2. `setup_autodl.sh`：安装自定义节点 + 复制工作流；
+3. `download_models.sh`：下载全部模型（约 40G，hf-mirror）；
+4. `start_comfyui.sh`：以 6006 端口启动。
+
+只想装环境不下模型：`bash setup.sh`；分步执行见 README。
+
+自定义节点（`setup_autodl.sh` 自动安装）：
 
 - `ComfyUI-VideoHelperSuite`（VHS_VideoCombine 合流输出、LoadVideo）
 - `ComfyUI-KJNodes`（SageAttention 补丁，EXPT8 加速版需要）
 - `comfyui-minimax-h3-audio-T8`（EXPT8 多速率采样器，EXPT8 加速版需要）
 
 GitHub 直连慢/失败时会自动回退 `ghproxy.link` 加速。模型走 `hf-mirror.com`。
+
+模型不在 GitHub 仓库里（体积与许可原因），由 `download_models.sh` 从
+HuggingFace / hf-mirror 下载到 AutoDL 约定目录，文件清单见
+[model_files.md](model_files.md)。
 
 ## 3. 启动 ComfyUI（自定义服务）
 
