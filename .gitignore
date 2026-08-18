@@ -1,0 +1,18 @@
+# 模型权重一律不入库
+*.safetensors
+*.gguf
+models/
+output/
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

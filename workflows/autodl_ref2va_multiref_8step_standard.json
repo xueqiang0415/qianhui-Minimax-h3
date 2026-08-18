@@ -1,0 +1,982 @@
+{
+  "last_node_id": 2001,
+  "last_link_id": 25,
+  "nodes": [
+    {
+      "id": 182,
+      "type": "RandomNoise",
+      "pos": [
+        40,
+        800
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "NOISE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "widgets_values": [
+        20260818
+      ]
+    },
+    {
+      "id": 232,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        60
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "widgets_values": [
+        "MiniMax/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+        "default"
+      ]
+    },
+    {
+      "id": 231,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        360,
+        60
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "MODEL",
+          "links": [
+            12,
+            13
+          ]
+        }
+      ],
+      "widgets_values": [
+        "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+        1.0
+      ]
+    },
+    {
+      "id": 233,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+        "minimax",
+        "default"
+      ]
+    },
+    {
+      "id": 234,
+      "type": "VAELoader",
+      "pos": [
+        360,
+        260
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "VAE",
+          "links": [
+            3,
+            21
+          ]
+        }
+      ],
+      "widgets_values": [
+        "MiniMax/minimax_h3_video_vae_fp16.safetensors"
+      ]
+    },
+    {
+      "id": 235,
+      "type": "VAELoader",
+      "pos": [
+        680,
+        260
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "VAE",
+          "links": [
+            4,
+            23
+          ]
+        }
+      ],
+      "widgets_values": [
+        "MiniMax/minimax_h3_audio_vae_fp32.safetensors"
+      ]
+    },
+    {
+      "id": 209,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        40,
+        520
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "STRING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "widgets_values": [
+        "integrated_multimodal_description: [Shot 1] Medium shot, 16:9. <Picture 1> is the young man's identity reference and <Picture 2> is the old woman's identity reference; the costume, face and proportions are copied exactly from the references. The man stands on the left and the woman sits on the right, facing each other; both stay in these screen positions for the whole shot, no teleporting, no clones, no extra people. The camera holds a gentle push-in. The man speaks his line with lip-synced mouth movement in the voice of <Audio 1>; the dialogue starts with the shot and ends inside the shot. overall_soundscape: <d>[Chinese] 娘，儿子回来了。</d> Quiet room ambience, one distant fire crackle, no music. non_diegetic_music: 无"
+      ]
+    },
+    {
+      "id": 1000,
+      "type": "LoadImage",
+      "pos": [
+        40,
+        1100
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "IMAGE",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "output1",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "character_a.png",
+        "image"
+      ]
+    },
+    {
+      "id": 1001,
+      "type": "LoadImage",
+      "pos": [
+        340,
+        1100
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "IMAGE",
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "output1",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "character_b.png",
+        "image"
+      ]
+    },
+    {
+      "id": 1002,
+      "type": "LoadImage",
+      "pos": [
+        640,
+        1100
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "IMAGE",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "output1",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "scene_bg.png",
+        "image"
+      ]
+    },
+    {
+      "id": 1003,
+      "type": "LoadImage",
+      "pos": [
+        940,
+        1100
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "IMAGE",
+          "links": [
+            9
+          ]
+        },
+        {
+          "name": "output1",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        "detail_ref.png",
+        "image"
+      ]
+    },
+    {
+      "id": 2000,
+      "type": "LoadAudio",
+      "pos": [
+        1240,
+        1100
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "AUDIO",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "widgets_values": [
+        "voice_a.wav",
+        null,
+        null
+      ]
+    },
+    {
+      "id": 2001,
+      "type": "LoadAudio",
+      "pos": [
+        1540,
+        1100
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "AUDIO",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "widgets_values": [
+        "voice_b.wav",
+        null,
+        null
+      ]
+    },
+    {
+      "id": 167,
+      "type": "MiniMaxH3ReferenceToVideo",
+      "pos": [
+        1000,
+        260
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "name": "audio_vae",
+          "type": "VAE",
+          "link": 4
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 5
+        },
+        {
+          "name": "ref_images.ref_image_0",
+          "type": "STRING",
+          "link": 6
+        },
+        {
+          "name": "ref_images.ref_image_1",
+          "type": "STRING",
+          "link": 7
+        },
+        {
+          "name": "ref_images.ref_image_2",
+          "type": "STRING",
+          "link": 8
+        },
+        {
+          "name": "ref_images.ref_image_3",
+          "type": "STRING",
+          "link": 9
+        },
+        {
+          "name": "ref_audios.ref_audio_0",
+          "type": "STRING",
+          "link": 10
+        },
+        {
+          "name": "ref_audios.ref_audio_1",
+          "type": "STRING",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "CONDITIONING",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "output1",
+          "type": "LATENT",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "widgets_values": [
+        "",
+        1280,
+        720,
+        243,
+        "match"
+      ]
+    },
+    {
+      "id": 184,
+      "type": "KSamplerSelect",
+      "pos": [
+        680,
+        800
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "SAMPLER",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "widgets_values": [
+        "res_multistep"
+      ]
+    },
+    {
+      "id": 185,
+      "type": "BasicScheduler",
+      "pos": [
+        1000,
+        800
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "SIGMAS",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "widgets_values": [
+        "simple",
+        8,
+        1
+      ]
+    },
+    {
+      "id": 183,
+      "type": "BasicGuider",
+      "pos": [
+        360,
+        800
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 13
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "GUIDER",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 188,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        1320,
+        800
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 15
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 16
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 17
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 18
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "LATENT",
+          "links": [
+            20,
+            22
+          ]
+        },
+        {
+          "name": "output1",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 189,
+      "type": "VAEDecode",
+      "pos": [
+        1600,
+        800
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 20
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "IMAGE",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 190,
+      "type": "VAEDecodeAudio",
+      "pos": [
+        1600,
+        920
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 22
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "AUDIO",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "widgets_values": []
+    },
+    {
+      "id": 237,
+      "type": "VHS_VideoCombine",
+      "pos": [
+        1880,
+        800
+      ],
+      "size": [
+        380,
+        160
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 24
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output0",
+          "type": "VIDEO",
+          "links": []
+        }
+      ],
+      "widgets_values": [
+        24,
+        0,
+        "视频/MiniMax-H3/AutoDL-8step",
+        "video/h264-mp4",
+        false,
+        true
+      ]
+    }
+  ],
+  "links": [
+    [
+      1,
+      232,
+      0,
+      231,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      233,
+      0,
+      167,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      234,
+      0,
+      167,
+      1,
+      "VAE"
+    ],
+    [
+      4,
+      235,
+      0,
+      167,
+      2,
+      "VAE"
+    ],
+    [
+      5,
+      209,
+      0,
+      167,
+      3,
+      "STRING"
+    ],
+    [
+      6,
+      1000,
+      0,
+      167,
+      4,
+      "IMAGE"
+    ],
+    [
+      7,
+      1001,
+      0,
+      167,
+      5,
+      "IMAGE"
+    ],
+    [
+      8,
+      1002,
+      0,
+      167,
+      6,
+      "IMAGE"
+    ],
+    [
+      9,
+      1003,
+      0,
+      167,
+      7,
+      "IMAGE"
+    ],
+    [
+      10,
+      2000,
+      0,
+      167,
+      8,
+      "AUDIO"
+    ],
+    [
+      11,
+      2001,
+      0,
+      167,
+      9,
+      "AUDIO"
+    ],
+    [
+      12,
+      231,
+      0,
+      185,
+      0,
+      "MODEL"
+    ],
+    [
+      13,
+      231,
+      0,
+      183,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      167,
+      0,
+      183,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      182,
+      0,
+      188,
+      0,
+      "NOISE"
+    ],
+    [
+      16,
+      183,
+      0,
+      188,
+      1,
+      "GUIDER"
+    ],
+    [
+      17,
+      184,
+      0,
+      188,
+      2,
+      "SAMPLER"
+    ],
+    [
+      18,
+      185,
+      0,
+      188,
+      3,
+      "SIGMAS"
+    ],
+    [
+      19,
+      167,
+      1,
+      188,
+      4,
+      "LATENT"
+    ],
+    [
+      20,
+      188,
+      0,
+      189,
+      0,
+      "LATENT"
+    ],
+    [
+      21,
+      234,
+      0,
+      189,
+      1,
+      "VAE"
+    ],
+    [
+      22,
+      188,
+      0,
+      190,
+      0,
+      "LATENT"
+    ],
+    [
+      23,
+      235,
+      0,
+      190,
+      1,
+      "VAE"
+    ],
+    [
+      24,
+      189,
+      0,
+      237,
+      0,
+      "IMAGE"
+    ],
+    [
+      25,
+      190,
+      0,
+      237,
+      1,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
